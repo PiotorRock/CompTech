@@ -1,0 +1,44 @@
+RewriteEngine On
+RewriteBase /CompTech/
+
+# Чтобы /admin/ открывал index.php (а не index.html)
+DirectoryIndex index.php index.html
+
+# Admin API routing
+RewriteRule ^api/v1/admin/(.*)$ api/v1/admin/index.php?path=$1 [QSA,L]
+
+# API routing
+RewriteRule ^api/v1/(.*)$ api/v1/index.php?endpoint=$1 [QSA,L]
+
+# ЧПУ
+RewriteRule ^catalog/([a-z0-9-]+)/?$ catalog.php?category=$1 [QSA]
+RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [QSA]
+RewriteRule ^category/([a-z0-9-]+)/?$ catalog.php?category=$1 [QSA]
+RewriteRule ^brand/([a-z0-9-]+)/?$ catalog.php?brand=$1 [QSA]
+RewriteRule ^search/?$ catalog.php?search=1 [QSA]
+
+# Защита служебных директорий (чтобы их нельзя было открыть по URL)
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^config/ - [F,L]
+
+# Кэширование
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Сжатие
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript
+</IfModule>
+
+# Примитивная защита от агрессивных ботов
+RewriteCond %{HTTP_USER_AGENT} (bot|crawl|spider) [NC]
+RewriteRule .* - [F,L]

@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+includes/config.local.php
+
+# system
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+
+# dependencies
+/vendor/
+
+# IDE
+.idea/
+.vscode/
+
+# optional: if uploads are user-generated
+# assets/uploads/
+
+# optional: if SQL dump contains real data
+# sql/*.zip
+# sql/*.sql
